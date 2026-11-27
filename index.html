@@ -73,6 +73,12 @@
 
     updateClock();
     setInterval(updateClock, 1000);
+    document.addEventListener("click", () => {
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen();
+  }
+});
+
   </script>
 </body>
 </html>

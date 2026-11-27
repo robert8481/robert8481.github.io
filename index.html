@@ -1,3 +1,78 @@
-<!DOCTYPE html>
-hello world!
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c12">
+  <title>Clock</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #090c12;
+      color: #f2f4f8;
+      font-family: system-ui, Arial, sans-serif;
+    }
+
+    main {
+      text-align: center;
+      padding: 4vw;
+    }
+
+    #time {
+      font-size: min(24vw, 30vh);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.07em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #date {
+      margin-top: 2.5vh;
+      color: #aab3c2;
+      font-size: min(5vw, 6vh);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div id="time">--:--</div>
+    <div id="date">Loading date…</div>
+  </main>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      document.getElementById("time").textContent =
+        new Intl.DateTimeFormat([], {
+          hour: "numeric",
+          minute: "2-digit"
+        }).format(now);
+
+      document.getElementById("date").textContent =
+        new Intl.DateTimeFormat([], {
+          weekday: "long",
+          month: "long",
+          day: "numeric"
+        }).format(now);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
 </html>
